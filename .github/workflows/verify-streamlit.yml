@@ -9,6 +9,10 @@ on:
       dashboard_title:
         required: true
         type: string
+      ready_heading:
+        required: false
+        type: string
+        default: ''
 
 jobs:
   verify:
@@ -28,6 +32,7 @@ jobs:
         env:
           APP_URL: ${{ inputs.app_url }}
           DASHBOARD_TITLE: ${{ inputs.dashboard_title }}
+          READY_HEADING: ${{ inputs.ready_heading }}
         run: |
           python -u - <<'PY'
           import os
@@ -37,6 +42,7 @@ jobs:
 
           url = os.environ["APP_URL"]
           title = os.environ["DASHBOARD_TITLE"]
+          ready_heading = os.environ["READY_HEADING"]
           wake_label = "Yes, get this app back up!"
 
           def check_dashboard(page):
@@ -51,6 +57,8 @@ jobs:
                           if frame.get_by_text("This app has gone over its resource limits", exact=False).first.is_visible():
                               raise RuntimeError("Streamlit reports that the app exceeded its resource limits.")
                           if frame.get_by_text(title, exact=True).first.is_visible():
+                              if ready_heading and not frame.get_by_role("heading", name=ready_heading, exact=True).first.is_visible():
+                                  continue
                               print(f"Verified dashboard: {title} (wake requested: {wake_requested})")
                               return
                           button = frame.get_by_role("button", name=wake_label, exact=True).first
@@ -64,7 +72,7 @@ jobs:
                               continue
                           raise
                   time.sleep(2)
-              raise RuntimeError(f"Dashboard '{title}' did not render at {url} within 8 minutes (wake requested: {wake_requested}).")
+              raise RuntimeError(f"Did not see '{ready_heading or title}' at {url} within 8 minutes (wake requested: {wake_requested}).")
 
           with sync_playwright() as playwright:
               browser = playwright.chromium.launch()

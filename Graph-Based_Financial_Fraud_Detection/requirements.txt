@@ -7,6 +7,8 @@ kagglehub==0.3.13
 streamlit==1.40.2
 rich==13.9.4
 numpy==1.26.4
+# Streamlit uses PyArrow for st.dataframe. PyArrow 26 requires NumPy 2.
+pyarrow==25.0.1
 pandas==2.2.2
 scikit-learn==1.4.2
 networkx==3.2.1

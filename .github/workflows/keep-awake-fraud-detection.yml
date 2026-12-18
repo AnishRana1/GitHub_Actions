@@ -15,3 +15,5 @@ jobs:
     with:
       app_url: https://fraud-network.streamlit.app
       dashboard_title: Graph-Based Fraud Classification Platform
+      # The title renders before the transaction table and graph can fail.
+      ready_heading: Previous Full Optimisation Results
