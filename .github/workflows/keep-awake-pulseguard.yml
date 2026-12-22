@@ -15,3 +15,6 @@ jobs:
     with:
       app_url: https://crash-monitor.streamlit.app
       dashboard_title: PulseGuard Crash Risk Monitor
+      # The title and chart appear before Streamlit serialises the result tables.
+      ready_heading: Model vs Baselines
+      ready_download: Download Raw Market Data

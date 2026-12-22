@@ -1,6 +1,8 @@
 streamlit==1.40.2
 pandas==2.2.3
 numpy==1.26.4
+# Streamlit tables need PyArrow compatible with NumPy 1.x.
+pyarrow==25.0.1
 scikit-learn==1.5.2
 scipy==1.14.1
 plotly==5.24.1
